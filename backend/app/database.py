@@ -1,3 +1,4 @@
+import certifi
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
@@ -14,7 +15,10 @@ DATABASE_URL = URL.create(
     database=settings.db_name,
 )
 
-engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+# Cloud databases such as TiDB require an encrypted connection
+connect_args = {"ssl": {"ca": certifi.where()}} if settings.db_ssl else {}
+
+engine = create_engine(DATABASE_URL, pool_pre_ping=True, connect_args=connect_args)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 

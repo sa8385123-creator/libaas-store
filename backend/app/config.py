@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     db_user: str = "root"
     db_password: str = ""
     db_name: str = "libaas_store"
+    db_ssl: bool = False
 
     secret_key: str = "change-me"
     algorithm: str = "HS256"
