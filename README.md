@@ -4,6 +4,13 @@ An online clothing and jewellery store. Customers can browse men's, women's and 
 
 Payments are **simulated**: no real money moves and card numbers are never stored.
 
+## Live demo
+
+- **Website:** https://libaas-store-nu.vercel.app
+- **API documentation:** https://libaas-api.onrender.com/docs
+
+The backend runs on a free plan and sleeps when idle, so the first visit can take about a minute to load. Demo accounts are listed below.
+
 ## Tech stack
 
 | Part | Technology |
@@ -183,11 +190,33 @@ Open **http://localhost:5173** (use `localhost`, not `127.0.0.1`).
 
 `frontend/.env` should contain `VITE_API_URL=http://127.0.0.1:8000`.
 
+## Deployment
+
+| Part | Service |
+| --- | --- |
+| Frontend | Vercel (root directory `frontend`) |
+| Backend | Render (root directory `backend`) |
+| Database | TiDB Cloud Starter (MySQL compatible) |
+
+**Backend (Render)**
+- Build command: `pip install -r requirements.txt`
+- Start command: `python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Environment variables: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL=true`, `SECRET_KEY`, `CORS_ORIGINS` (the Vercel address), `PYTHON_VERSION`
+
+**Frontend (Vercel)**
+- Environment variable: `VITE_API_URL` set to the Render address
+- `frontend/vercel.json` sends every page to `index.html` so links like `/shop` work after a refresh
+
+**Database**
+- Run `database/schema.sql` once in the TiDB SQL editor
+- The seed script adds sample data each time the backend starts and skips anything that exists
+
+Photos uploaded through the admin panel on the free Render plan are lost when the server restarts.
+
 ## Demo accounts
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Admin | admin@libaas.com | admin123 |
 | Customer | ayesha@gmail.com | pass123 |
 | Customer | bilal@gmail.com | pass123 |
 
